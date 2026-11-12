@@ -207,13 +207,13 @@ function VideoModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
-          <iframe
+          {/* <iframe
             className="w-full aspect-video"
             src="https://www.youtube.com/embed/L1YVA3k7R2A?autoplay=1"
             title="How Yattra Tutors works — Find verified home tutors across India"
             allow="autoplay; encrypted-media"
             allowFullScreen
-          />
+          /> */}
         </div>
       </div>
     </div>
@@ -506,7 +506,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
               {/* CTA BUTTONS */}
               <div className={`flex flex-wrap gap-3 mb-10 sm:mb-12 justify-center lg:justify-start ${fu("delay-[260ms]")}`}>
-                <button
+                {/* <button
                   onClick={() => setVideoOpen(true)}
                   aria-label="Watch how Yattra Tutors works — opens video"
                   className="btn-emerald-shimmer inline-flex items-center gap-3 px-5 sm:px-7 py-3 sm:py-[14px] rounded-full
@@ -523,7 +523,20 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                     </svg>
                   </span>
                   {ctaText}
-                </button>
+                </button> */}
+    <a
+                  href="/about"
+                  aria-label="Find a home tutor near you"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-[13px] rounded-full
+                             border border-emerald-500/40 text-emerald-300 font-semibold text-sm sm:text-[14px]
+                             hover:bg-emerald-500/10 hover:border-emerald-400 hover:text-white hover:-translate-y-[1px]
+                             transition-all duration-300"
+                >
+                  About Yattra Tutors
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                  </svg>
+                </a>
 
                 <a
                   href="/tutors"
