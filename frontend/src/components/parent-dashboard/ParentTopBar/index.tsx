@@ -1,6 +1,5 @@
 import React from "react";
 import { Bell, LogOut, User } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/router";
 import { Dropdown } from "flowbite-react";
 
@@ -32,12 +31,9 @@ const ParentTopBar: React.FC<ParentTopBarProps> = ({
           onClick={() => router.push("/")}
           className="flex items-center gap-2 cursor-pointer"
         >
-          <Image
-            src="/images/logo1.png"
-            width={36}
-            height={36}
-            alt="Yattra Tutors Logo"
-          />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+            YT
+          </span>
           <span className="text-lg font-semibold text-gray-800">
             Yattra Tutors
           </span>

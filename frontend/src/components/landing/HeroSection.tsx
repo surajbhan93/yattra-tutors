@@ -173,61 +173,12 @@ function Particles() {
 }
 
 /* ─────────────────────────────────────────
-   VIDEO MODAL
-───────────────────────────────────────── */
-function VideoModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    if (open) window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [open, onClose]);
-
-  if (!open) return null;
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Yattra Tutors intro video"
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-black/92 backdrop-blur-sm px-4"
-      onClick={onClose}
-    >
-      <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-        <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-700 to-emerald-400 -z-10" />
-        <div className="relative rounded-2xl overflow-hidden bg-black">
-          <button
-            onClick={onClose}
-            aria-label="Close video"
-            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 w-9 h-9 flex items-center justify-center rounded-full
-                       bg-emerald-500/20 border border-emerald-500/40 text-white
-                       hover:bg-emerald-500/35 hover:scale-110 transition-all duration-200"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-          {/* <iframe
-            className="w-full aspect-video"
-            src="https://www.youtube.com/embed/L1YVA3k7R2A?autoplay=1"
-            title="How Yattra Tutors works — Find verified home tutors across India"
-            allow="autoplay; encrypted-media"
-            allowFullScreen
-          /> */}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────
    MAIN HERO SECTION
 ───────────────────────────────────────── */
 const HeroSection: React.FC<HeroSectionProps> = ({
   ctaText = "Watch How It Works",
   imageUrl = "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80",
 }) => {
-  const [videoOpen, setVideoOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
   const router = useRouter();
@@ -506,24 +457,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
               {/* CTA BUTTONS */}
               <div className={`flex flex-wrap gap-3 mb-10 sm:mb-12 justify-center lg:justify-start ${fu("delay-[260ms]")}`}>
-                {/* <button
-                  onClick={() => setVideoOpen(true)}
-                  aria-label="Watch how Yattra Tutors works — opens video"
-                  className="btn-emerald-shimmer inline-flex items-center gap-3 px-5 sm:px-7 py-3 sm:py-[14px] rounded-full
-                             text-white font-bold text-sm sm:text-[15px] tracking-wide
-                             hover:scale-[1.04] hover:-translate-y-[2px] hover:shadow-[0_16px_40px_rgba(5,150,105,.5)]
-                             active:scale-[.98] transition-all duration-300"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="w-8 h-8 sm:w-9 sm:h-9 bg-black/25 rounded-full flex items-center justify-center flex-shrink-0"
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                  {ctaText}
-                </button> */}
     <a
                   href="/about"
                   aria-label="Find a home tutor near you"
@@ -784,8 +717,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Bottom emerald rule */}
         <div aria-hidden="true" className="relative z-10 h-px bg-gradient-to-r from-transparent via-emerald-500 to-transparent" />
       </section>
-
-      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </>
   );
 };

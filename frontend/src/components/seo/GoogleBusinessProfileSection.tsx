@@ -60,25 +60,29 @@ export default function GoogleBusinessProfileSection({
 
           {/* Action Buttons Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <a
-              href={COMPANY_DETAILS.gbpLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-center shadow-lg"
-            >
-              <ExternalLink className="w-4 h-4" />
-              View on Google Maps
-            </a>
+            {COMPANY_DETAILS.gbpLink && (
+              <a
+                href={COMPANY_DETAILS.gbpLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-center shadow-lg"
+              >
+                <ExternalLink className="w-4 h-4" />
+                View on Google Maps
+              </a>
+            )}
 
-            <a
-              href={COMPANY_DETAILS.cidLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-center"
-            >
-              <Navigation className="w-4 h-4 text-emerald-400" />
-              Get Directions
-            </a>
+            {COMPANY_DETAILS.cidLink && (
+              <a
+                href={COMPANY_DETAILS.cidLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-center"
+              >
+                <Navigation className="w-4 h-4 text-emerald-400" />
+                Get Directions
+              </a>
+            )}
 
             <a
               href={`tel:${COMPANY_DETAILS.phone.replace(/\s+/g, "")}`}
@@ -88,32 +92,36 @@ export default function GoogleBusinessProfileSection({
               Call Now
             </a>
 
-            <a
-              href={COMPANY_DETAILS.gbpLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition text-center shadow-lg"
-            >
-              <MessageSquare className="w-4 h-4" />
-              Open Reviews
-            </a>
+            {COMPANY_DETAILS.gbpLink && (
+              <a
+                href={COMPANY_DETAILS.gbpLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition text-center shadow-lg"
+              >
+                <MessageSquare className="w-4 h-4" />
+                Open Reviews
+              </a>
+            )}
           </div>
         </div>
 
         {/* Right Column: Google Maps Embed (Lazy Loaded) */}
-        <div className="lg:col-span-5 h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-slate-800 relative">
-          <iframe
-            title={`Yattra Tutors Google Map Location near ${formattedLocation}`}
-            src={COMPANY_DETAILS.mapEmbedUrl}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen={false}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-full grayscale opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-300"
-          />
-        </div>
+        {COMPANY_DETAILS.mapEmbedUrl && (
+          <div className="lg:col-span-5 h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-slate-800 relative">
+            <iframe
+              title={`Yattra Tutors Google Map Location near ${formattedLocation}`}
+              src={COMPANY_DETAILS.mapEmbedUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full grayscale opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-300"
+            />
+          </div>
+        )}
       </div>
     </section>
   );

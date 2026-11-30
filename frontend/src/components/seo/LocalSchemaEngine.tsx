@@ -70,7 +70,6 @@ export default function LocalSchemaEngine({
       bestRating: "5",
       worstRating: "1",
     },
-    hasMap: COMPANY_DETAILS.gbpLink,
     areaServed: [
       {
         "@type": "AdministrativeArea",
@@ -99,7 +98,6 @@ export default function LocalSchemaEngine({
       availableLanguage: ["en", "hi"],
     },
     sameAs: [
-      COMPANY_DETAILS.gbpLink,
       "https://facebook.com/yattratutors/",
       "https://instagram.com/yattratutors/",
     ],

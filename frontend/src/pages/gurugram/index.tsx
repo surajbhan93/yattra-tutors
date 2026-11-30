@@ -35,7 +35,6 @@ import { GURUGRAM_AREAS } from "@/lib/gurugram/gurugramAreas";
 const PHONE_NUMBER = "+916363453870";
 const WHATSAPP_NUMBER = "916363453870";
 const WHATSAPP_DEFAULT_MSG = "Hello%2C%20I%20need%20a%20home%20tutor%20in%20Gurugram";
-const GOOGLE_BUSINESS_LINK = "https://share.google/9srzoEeknq8tpchsp";
 
 const TUTOR_COUNT = 1500;
 const HAPPY_FAMILIES = 12000;
@@ -200,18 +199,14 @@ export default function GurugramCityPage() {
 
           <div className="relative z-10 mx-auto max-w-6xl px-4">
             {/* Google Rating */}
-            <motion.a
-              href={GOOGLE_BUSINESS_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+            <motion.div
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-10 inline-flex items-center gap-3 rounded-md border border-white/15 bg-white/5 px-5 py-3 transition-colors hover:bg-white/10"
+              className="mb-10 inline-flex items-center gap-3 rounded-md border border-white/15 bg-white/5 px-5 py-3"
             >
               <Star className="h-4 w-4 fill-[#D79A2C] text-[#D79A2C]" />
-              <span className="text-sm font-semibold text-white">5.0 / 5 on Google Reviews</span>
-              <ArrowRight className="h-4 w-4 text-[#AAB6A2]" />
-            </motion.a>
+              <span className="text-sm font-semibold text-white">5.0 / 5 Parent Rating</span>
+            </motion.div>
 
             <div className="flex flex-col gap-14 lg:flex-row lg:items-center">
               {/* Left Content */}

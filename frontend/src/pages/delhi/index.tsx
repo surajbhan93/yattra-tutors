@@ -36,7 +36,6 @@ import LocalBusinessSchema from "@/components/seoIndia/LocalBusinessSchema";
 const PHONE_NUMBER = "+916363453870";
 const WHATSAPP_NUMBER = "916363453870";
 const WHATSAPP_DEFAULT_MSG = "Hello%2C%20I%20need%20a%20home%20tutor%20in%20Delhi";
-const GOOGLE_BUSINESS_LINK = "https://share.google/9srzoEeknq8tpchsp";
 
 const TUTOR_COUNT = 2500;
 const HAPPY_FAMILIES = 15000;
@@ -176,21 +175,17 @@ export default function DelhiCityPage() {
 
           <div className="relative z-10 mx-auto w-full max-w-6xl px-4">
             {/* Google Rating Badge */}
-            <motion.a
-              href={GOOGLE_BUSINESS_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+            <motion.div
               initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-10 inline-flex items-center gap-3 rounded-md border border-white/15 bg-white/5 px-5 py-3 transition-colors hover:bg-white/10"
+              className="mb-10 inline-flex items-center gap-3 rounded-md border border-white/15 bg-white/5 px-5 py-3"
             >
               <Star className="h-4 w-4 fill-[#D79A2C] text-[#D79A2C]" />
               <div className="flex flex-col">
-                <span className="text-[11px] text-[#AAB6A2]">Google reviews</span>
+                <span className="text-[11px] text-[#AAB6A2]">Parent rating</span>
                 <span className="text-sm font-semibold text-white">5.0 / 5</span>
               </div>
-              <ArrowRight className="h-4 w-4 text-[#AAB6A2]" />
-            </motion.a>
+            </motion.div>
 
             <div className="flex flex-col gap-16 lg:flex-row lg:items-center">
               {/* Left Content */}

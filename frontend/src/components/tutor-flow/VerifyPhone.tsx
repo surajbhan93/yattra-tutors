@@ -2,7 +2,6 @@ import type { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import apiClient from '../../lib/apiClient';
 import { lora } from "@/lib/fonts";
 
@@ -107,7 +106,9 @@ const VerifyPhone: NextPage = () => {
 
       <div className="flex flex-col items-center justify-center flex-1 px-4 py-12">
         <div className="mb-8 flex flex-col items-center text-center">
-          <Image src="/images/logo1.png" alt="Yattra Tutors logo" width={72} height={72} />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1C2B22] text-lg font-bold text-white">
+            YT
+          </div>
           <h1 className={`${lora.className} mt-4 text-2xl font-semibold text-[#1C2B22]`}>Yattra Tutors</h1>
           <p className="mt-2 max-w-md text-sm text-[#58646C]">Verify your phone number to continue.</p>
         </div>

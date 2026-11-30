@@ -26,7 +26,7 @@ const CITY_CONFIG: Record<
     description: string;
     locations: string[];
     tutorCount: number;
-    googleBusinessUrl: string;
+    googleBusinessUrl?: string;
   }
 > = {
   kanpur: {
@@ -35,7 +35,7 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Kanpur across Civil Lines, Kalyanpur, Kakadeo, Govind Nagar and more.",
     locations: KANPUR_LOCATIONS,
     tutorCount: 950,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchsp",
+    googleBusinessUrl: "https://maps.app.goo.gl/quVWWVPZMe2KEyQR9",
   },
   lucknow: {
     title: "Home Tutors in Lucknow | Verified Tutors – Yattra Tutors",
@@ -43,7 +43,7 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Lucknow across Gomti Nagar, Alambagh, Hazratganj, Indira Nagar and more.",
     locations: LUCKNOW_LOCATIONS,
     tutorCount: 1200,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
+     googleBusinessUrl: "https://maps.app.goo.gl/2Mwg3xNarnhLUk268",
   },
   allahabad: {
     title: "Home Tutors in Prayagraj (Allahabad) | Verified Tutors – Yattra Tutors",
@@ -51,7 +51,7 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Prayagraj across Civil Lines, Katra, George Town, Tagore Town, Naini and more.",
     locations: CITIES_DATA.allahabad?.popularAreas || [],
     tutorCount: 1100,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
+    googleBusinessUrl: "https://maps.app.goo.gl/5CjYBLpDvf3buRFPA",
   },
   varanasi: {
     title: "Home Tutors in Varanasi | Verified Tutors – Yattra Tutors",
@@ -59,7 +59,6 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Varanasi across Sigra, Lanka, Bhelupur, Mahmoorganj, Assi and more.",
     locations: CITIES_DATA.varanasi?.popularAreas || [],
     tutorCount: 880,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
   },
   noida: {
     title: "Home Tutors in Noida | Verified Tutors – Yattra Tutors",
@@ -67,7 +66,6 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Noida across Sector 62, Sector 50, Sector 18, Sector 137, Greater Noida and more.",
     locations: CITIES_DATA.noida?.popularAreas || [],
     tutorCount: 1450,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
   },
   delhi: {
     title: "Home Tutors in Delhi NCR | Verified Tutors – Yattra Tutors",
@@ -75,7 +73,6 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Delhi across South Extension, Dwarka, Rohini, Saket, Vasant Kunj and more.",
     locations: CITIES_DATA.delhi?.popularAreas || [],
     tutorCount: 2200,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
   },
   gurugram: {
     title: "Home Tutors in Gurugram | Verified Tutors – Yattra Tutors",
@@ -83,7 +80,6 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Gurugram across DLF Phase 1-5, Cyber City, Golf Course Road, Sohna Road and more.",
     locations: CITIES_DATA.gurugram?.popularAreas || [],
     tutorCount: 1800,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
   },
   agra: {
     title: "Home Tutors in Agra | Verified Tutors – Yattra Tutors",
@@ -91,7 +87,7 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Agra across Sanjay Place, Kamla Nagar, Dayalbagh, Tajganj and more.",
     locations: CITIES_DATA.agra?.popularAreas || [],
     tutorCount: 650,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
+    googleBusinessUrl: "https://maps.app.goo.gl/sFAa2u8d8y7NQXha9",
   },
   meerut: {
     title: "Home Tutors in Meerut | Verified Tutors – Yattra Tutors",
@@ -99,7 +95,7 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Meerut across Shastri Nagar, Ganga Nagar, Saket, Civil Lines and more.",
     locations: CITIES_DATA.meerut?.popularAreas || [],
     tutorCount: 590,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
+    googleBusinessUrl: "https://maps.app.goo.gl/QdFQCjSHBFdrSLic7",
   },
   jaipur: {
     title: "Home Tutors in Jaipur | Verified Tutors – Yattra Tutors",
@@ -107,7 +103,6 @@ const CITY_CONFIG: Record<
       "Find verified home tutors in Jaipur across Malviya Nagar, Vaishali Nagar, Mansarovar, C-Scheme and more.",
     locations: CITIES_DATA.jaipur?.popularAreas || [],
     tutorCount: 1300,
-    googleBusinessUrl: "https://share.google/9srzoEeknq8tpchYM",
   },
 };
 
@@ -307,29 +302,47 @@ export default function CityHubPage({ city }: Props) {
 
           <div className="relative w-full max-w-7xl mx-auto px-4 py-6 lg:py-6">
             {/* Google Rating strip */}
-            <a
-              href={googleBusinessUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-2xl bg-white/8 backdrop-blur-md border border-white/15 px-5 py-3 mb-10 hover:bg-white/15 transition-all group"
-            >
-              <div className="h-8 w-8 rounded-full bg-[#D79A2C]/20 flex items-center justify-center shrink-0">
-                <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-[11px] text-[#AAB6A2] font-semibold italic font-serif">
-                  Google Business
+            {googleBusinessUrl ? (
+              <a
+                href={googleBusinessUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-2xl bg-white/8 backdrop-blur-md border border-white/15 px-5 py-3 mb-10 hover:bg-white/15 transition-all group"
+              >
+                <div className="h-8 w-8 rounded-full bg-[#D79A2C]/20 flex items-center justify-center shrink-0">
+                  <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[11px] text-[#AAB6A2] font-semibold italic font-serif">
+                    Google Business
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={5} />
+                    <span className="text-sm font-bold text-white">5.0 / 5</span>
+                    <span className="text-xs text-[#AAB6A2]/80">· Trusted by parents</span>
+                  </div>
+                </div>
+                <span className="ml-2 text-xs bg-white/12 rounded-lg px-2.5 py-1 group-hover:bg-white/22 transition flex items-center gap-1 shrink-0">
+                  Reviews <ArrowRight className="h-3 w-3" />
                 </span>
-                <div className="flex items-center gap-2">
-                  <StarRating rating={5} />
-                  <span className="text-sm font-bold text-white">5.0 / 5</span>
-                  <span className="text-xs text-[#AAB6A2]/80">· Trusted by parents</span>
+              </a>
+            ) : (
+              <div className="inline-flex items-center gap-3 rounded-2xl bg-white/8 backdrop-blur-md border border-white/15 px-5 py-3 mb-10">
+                <div className="h-8 w-8 rounded-full bg-[#D79A2C]/20 flex items-center justify-center shrink-0">
+                  <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[11px] text-[#AAB6A2] font-semibold italic font-serif">
+                    Parent Rating
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={5} />
+                    <span className="text-sm font-bold text-white">5.0 / 5</span>
+                    <span className="text-xs text-[#AAB6A2]/80">· Trusted by parents</span>
+                  </div>
                 </div>
               </div>
-              <span className="ml-2 text-xs bg-white/12 rounded-lg px-2.5 py-1 group-hover:bg-white/22 transition flex items-center gap-1 shrink-0">
-                Reviews <ArrowRight className="h-3 w-3" />
-              </span>
-            </a>
+            )}
 
             <div className="flex flex-col lg:flex-row lg:items-start gap-16">
               {/* Left content */}
@@ -430,17 +443,19 @@ export default function CityHubPage({ city }: Props) {
                       </div>
                     ))}
                   </div>
-                  <div className="px-6 pb-6">
-                    <a
-                      href={googleBusinessUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D79A2C]/25 to-[#D79A2C]/20 border border-[#D79A2C]/35 px-4 py-3 text-sm font-bold text-[#D79A2C] hover:from-[#D79A2C]/35 hover:to-[#D79A2C]/30 transition-all"
-                    >
-                      <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
-                      Read Google Reviews →
-                    </a>
-                  </div>
+                  {googleBusinessUrl && (
+                    <div className="px-6 pb-6">
+                      <a
+                        href={googleBusinessUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D79A2C]/25 to-[#D79A2C]/20 border border-[#D79A2C]/35 px-4 py-3 text-sm font-bold text-[#D79A2C] hover:from-[#D79A2C]/35 hover:to-[#D79A2C]/30 transition-all"
+                      >
+                        <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
+                        Read Google Reviews →
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -830,7 +845,6 @@ export default function CityHubPage({ city }: Props) {
       </p>
     </div>
 
-    {/* ✅ FIX: anchor tag properly added */}
     {googleBusinessUrl && (
       <a
         href={googleBusinessUrl}
@@ -1131,15 +1145,17 @@ export default function CityHubPage({ city }: Props) {
                       <Phone className="h-4 w-4" />
                       Call Now
                     </a>
-                    <a
-                      href={googleBusinessUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-2xl bg-white/10 border-2 border-white/20 backdrop-blur-md px-8 py-4 text-white font-bold hover:bg-white/18 hover:-translate-y-1 transition-all"
-                    >
-                      <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
-                      Google Reviews
-                    </a>
+                    {googleBusinessUrl && (
+                      <a
+                        href={googleBusinessUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 rounded-2xl bg-white/10 border-2 border-white/20 backdrop-blur-md px-8 py-4 text-white font-bold hover:bg-white/18 hover:-translate-y-1 transition-all"
+                      >
+                        <Star className="h-4 w-4 fill-yellow-400 text-[#D79A2C]" />
+                        Google Reviews
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

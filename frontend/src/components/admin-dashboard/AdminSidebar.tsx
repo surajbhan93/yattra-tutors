@@ -17,7 +17,6 @@ import {
   Sparkles,
   Crown,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useState, useEffect } from 'react';
@@ -241,14 +240,13 @@ const AdminSidebar = () => {
                     </h1>
                   </div>
                 </div>
-                <div className="flex items-center justify-center gap-2 mb-2 bg-white/10 backdrop-blur-sm rounded-xl p-2 border border-white/20">
-                  <Image
-                    src="/images/logo.png"
-                    alt="Yattra Tutors Logo"
-                    width={120}
-                    height={120}
-                    className="drop-shadow-lg"
-                  />
+                <div className="flex items-center justify-center gap-2.5 mb-2 bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 font-black text-white text-base shadow-lg">
+                    YT
+                  </div>
+                  <span className="text-lg font-black tracking-wide text-white drop-shadow-lg">
+                    Yattra Tutors
+                  </span>
                 </div>
                 <p className="text-sm text-purple-100 hidden md:block font-bold text-center drop-shadow-md">
                   ✨ Complete Control & Management ✨

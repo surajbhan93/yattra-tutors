@@ -8,7 +8,7 @@ import Footer from "@/components/landing/Footer";
 // Import modular components from the same folder
 import Schema from "./Schema";
 import Hero from "./Hero";
-import WhyTutvex from "./WhyTutvex";
+import WhyYattraTutors from "./WhyYattraTutors";
 import Subjects from "./Subjects";
 import Fees from "./Fees";
 import ServiceAreas from "./ServiceAreas";
@@ -127,7 +127,7 @@ export default function MeerutHomeTutorPage() {
         <Hero />
 
         {/* 2. EEAT & Why Yattra Tutors Section */}
-        <WhyTutvex />
+        <WhyYattraTutors />
 
         {/* 3. Subject Matrix & Boards */}
         <Subjects />

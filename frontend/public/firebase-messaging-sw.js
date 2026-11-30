@@ -25,8 +25,8 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification?.title || 'New Notification';
   const notificationOptions = {
     body: payload.notification?.body || 'You have a new notification',
-    icon: '/logo.png', // Make sure you have a logo in public folder
-    badge: '/logo.png',
+    icon: '/apple-touch-icon.png',
+    badge: '/favicon-32x32.png',
     tag: payload.data?.type || 'general',
     requireInteraction: true,
     data: payload.data,

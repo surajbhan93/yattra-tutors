@@ -33,10 +33,10 @@ import AllahabadFAQSchema from "@/components/seo/Allahabad_FAQ";
 const PHONE_NUMBER = "+916363453870";
 const WHATSAPP_NUMBER = "916363453870";
 const WHATSAPP_DEFAULT_MSG = "Hello%2C%20I%20need%20a%20tutor%20in%20Allahabad";
-const GOOGLE_BUSINESS_LINK = "https://share.google/S33LPeNKRG5whFEke";
-const GOOGLE_CID_LINK = "https://www.google.com/maps?cid=7024959596788940233";
+const GOOGLE_BUSINESS_LINK = "https://share.google/2gpOnBzMt5yUAqTg4";
+const GOOGLE_CID_LINK = "https://maps.app.goo.gl/5CjYBLpDvf3buRFPA";
 const MAP_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d230660.86914568208!2d81.66150881640627!3d25.4022638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x862286d3776211db%3A0x617dab8890137dc9!2sYattra%20Tutors%20%E2%80%93%20Home%20Tuition%20Provider%2C%20Prayagraj!5e0!3m2!1sen!2sin!4v1784877450430!5m2!1sen!2sin";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.7394446432013!2d81.87771259999998!3d25.480374400000013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399ab59e5ca898db%3A0xdd7cc4134890d9f4!2sYattra%20Tutorial%20Home%20Tuition%20Provider%20in%20Prayagraj%20%7C%20Best%20Home%20Tutor%20Provider%20for%20ICSE%2C%20CBSE%2C%20STATE%20board%20in%20Prayagraj!5e0!3m2!1sen!2sin!4v1796038734664!5m2!1sen!2sin";
 
 /* =========================
    OPTIMIZED UNSPLASH IMAGES

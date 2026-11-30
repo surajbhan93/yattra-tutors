@@ -21,13 +21,13 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Left Side: Form Content */}
           <div className="p-8 md:p-12">
-            <Link href="/" className="mb-8 inline-block">
-              <Image
-                src="/images/logo.png"
-                alt="Yattra Tutors Logo"
-                width={150}
-                height={40}
-              />
+            <Link href="/" className="mb-8 inline-flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-black text-white text-base tracking-tight">
+                YT
+              </div>
+              <span className="text-xl font-black tracking-tight text-gray-900">
+                Yattra Tutors
+              </span>
             </Link>
 
             <h1 className="text-3xl font-bold text-gray-800">{title}</h1>

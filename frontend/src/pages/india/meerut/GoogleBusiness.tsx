@@ -2,10 +2,6 @@ import React from "react";
 import { city } from "@/components/seoIndia/locations/up/meerut";
 
 export const GoogleBusiness: React.FC = () => {
-  const cidLinkPlaceholder = "https://www.google.com/maps?cid=11751135537078639160";
-  const googleReviewLinkPlaceholder = "https://maps.app.goo.gl/UhN5ktigY6QWpPRC8";
-  const mapEmbedPlaceholderUrl = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d223368.81254040217!2d77.7938784!3d28.983290450000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60bc23a70671653d%3A0xa3146b82c30a9a38!2sYattra%20Tutors%20%E2%80%93%20Home%20Tuition%20Provider%2C%20Meerut!5e0!3m2!1sen!2sin!4v1785498283769!5m2!1sen!2sin`;
-
   return (
     <section className="py-16 sm:py-24 bg-[#0E211C] text-[#F7F2E9] border-b border-[#F7F2E9]/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -21,9 +17,9 @@ export const GoogleBusiness: React.FC = () => {
         </div>
 
         {/* GBP Card Container */}
-        <div className="border border-[#F7F2E9]/10 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Column: GBP Card Details */}
-          <div className="lg:col-span-7 p-6 sm:p-10 space-y-6 bg-[#132B22]">
+        <div className="border border-[#F7F2E9]/10 rounded-2xl overflow-hidden">
+          {/* GBP Card Details */}
+          <div className="p-6 sm:p-10 space-y-6 bg-[#132B22]">
             {/* GBP Header */}
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div className="space-y-1">
@@ -77,46 +73,11 @@ export const GoogleBusiness: React.FC = () => {
 
             {/* Quick Action Links — ledger row */}
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold pt-2">
-              <a href={cidLinkPlaceholder} target="_blank" rel="noopener noreferrer" className="text-[#F7F2E9]/80 hover:text-[#D79A2C] transition-colors">
-                Directions
-              </a>
               <a href={`tel:${city.contact.phone}`} className="text-[#F7F2E9]/80 hover:text-[#D79A2C] transition-colors">
                 Call Now
               </a>
               <a href="https://yattratutors.com" target="_blank" rel="noopener noreferrer" className="text-[#F7F2E9]/80 hover:text-[#D79A2C] transition-colors">
                 Website
-              </a>
-              <a href={googleReviewLinkPlaceholder} target="_blank" rel="noopener noreferrer" className="text-[#F7F2E9]/80 hover:text-[#D79A2C] transition-colors">
-                Write Review
-              </a>
-            </div>
-
-            {/* CID & Map Notes */}
-            <div className="pt-2 text-[11px] text-[#F7F2E9]/40 flex items-center justify-between border-t border-[#F7F2E9]/10">
-              <span>Google CID: 11751135537078639160</span>
-              <a href={cidLinkPlaceholder} target="_blank" rel="noopener noreferrer" className="text-[#D79A2C] hover:underline">
-                View on Google Maps →
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Google Maps Embed */}
-          <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full bg-[#0E211C] border-t lg:border-t-0 lg:border-l border-[#F7F2E9]/10">
-            <iframe
-              src={mapEmbedPlaceholderUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0, minHeight: "350px" }}
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={`Yattra Tutors Google Map Embed ${city.name}`}
-              className="w-full h-full object-cover filter grayscale contrast-125 opacity-85 hover:opacity-100 transition-opacity"
-            />
-            <div className="absolute bottom-4 left-4 right-4 bg-[#132B22]/95 border border-[#F7F2E9]/10 p-3 rounded-lg flex items-center justify-between text-xs">
-              <span className="text-[#F7F2E9]/75 font-medium">Serving all {city.name} PIN codes</span>
-              <a href={cidLinkPlaceholder} target="_blank" rel="noopener noreferrer" className="text-[#D79A2C] font-semibold hover:underline">
-                Open Full Map
               </a>
             </div>
           </div>

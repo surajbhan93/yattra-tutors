@@ -1,6 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, CheckCircle2, PlayCircle, HelpCircle, ShieldCheck } from "lucide-react";
+import { Mail, Phone, CheckCircle2, HelpCircle } from "lucide-react";
 
 const steps = [
   { id: 1, text: "Fill tutor registration form & documents", color: "bg-indigo-600" },
@@ -11,33 +10,8 @@ const steps = [
 const TutorIntroVideo = () => {
   return (
     <div className="rounded-2xl bg-white p-5 md:p-6 shadow-md border border-indigo-100">
-      <div className="flex items-center gap-2 mb-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs">
-          🎥
-        </span>
-        <h3 className="font-bold text-gray-900 text-sm md:text-base">
-          Registration Video Guide
-        </h3>
-      </div>
-
-      <p className="mb-4 text-xs text-gray-600 leading-relaxed">
-        Watch this quick video to learn how to complete your profile &amp; get maximum parent enquiries.
-      </p>
-
-      {/* VIDEO EMBED CONTAINER */}
-      <div className="relative mb-5 overflow-hidden rounded-xl border border-gray-200 bg-slate-900 pt-[56.25%] shadow-inner group">
-        <iframe
-          className="absolute left-0 top-0 h-full w-full"
-          src="https://www.youtube.com/embed/EP4VIoWJP0w?si=5zcYi7LPBr8CIt2J"
-          title="Yattra Tutors Tutor Registration Guide"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-
       {/* ONBOARDING STEPS OVERVIEW */}
-      <div className="mb-5 space-y-3 pt-2 border-t border-gray-100">
+      <div className="mb-5 space-y-3">
         <p className="text-xs font-bold text-gray-800 uppercase tracking-wider">Onboarding Process</p>
         {steps.map((step) => (
           <div

@@ -2,7 +2,7 @@ import React from "react";
 import { lora, dmSans } from "@/lib/fonts";
 import { city } from "@/components/seoIndia/locations/up/agra";
 
-export const WhyTutvex: React.FC = () => {
+export const WhyYattraTutors: React.FC = () => {
   return (
     <section className={`py-16 sm:py-24 bg-[#0E211C] text-[#F7F2E9] border-b border-[#2B4038] ${dmSans.className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -156,5 +156,4 @@ export const WhyTutvex: React.FC = () => {
   );
 };
 
-export const WhyYattraTutors = WhyTutvex;
-export default WhyTutvex;
+export default WhyYattraTutors;

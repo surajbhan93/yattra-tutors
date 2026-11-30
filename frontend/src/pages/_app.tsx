@@ -138,7 +138,7 @@ useEffect(() => {
           <Toaster position="top-right" reverseOrder={false} />
           
           {/* Cookie Consent Modal - Lazy loaded */}
-          <CookieConsent />
+          {/* <CookieConsent /> */}
           
           {/* Notification Permission Popup - Lazy loaded */}
           {/* <NotificationPermissionPopup />*/}

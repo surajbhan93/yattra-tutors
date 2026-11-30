@@ -48,13 +48,9 @@ const ParentTopBar: React.FC<ParentTopBarProps> = ({
             <Menu size={22} />
           </button>
 
-          <Image
-            src="/images/logo1.png"
-            width={32}
-            height={32}
-            alt="Yattra Tutors"
-            priority
-          />
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+            YT
+          </span>
 
           <span className="hidden sm:block text-lg font-semibold">
             Yattra Tutors

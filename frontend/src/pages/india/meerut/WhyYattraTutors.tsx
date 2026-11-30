@@ -1,7 +1,7 @@
 import React from "react";
 import { city } from "@/components/seoIndia/locations/up/meerut";
 
-export const WhyTutvex: React.FC = () => {
+export const WhyYattraTutors: React.FC = () => {
   return (
     <section className="py-16 sm:py-24 bg-[#0E211C] text-[#F7F2E9] border-b border-[#F7F2E9]/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -125,5 +125,4 @@ export const WhyTutvex: React.FC = () => {
   );
 };
 
-export const WhyYattraTutors = WhyTutvex;
-export default WhyTutvex;
+export default WhyYattraTutors;
