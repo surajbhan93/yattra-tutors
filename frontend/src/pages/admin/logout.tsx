@@ -1,7 +1,6 @@
 import { useRouter } from "next/router";
 import LogoutConfirm from "@/components/admin-dashboard/LogoutConfirm";
-import AdminSidebar from "@/components/admin-dashboard/AdminSidebar";
-import NavBar from "@/components/navbar/NavBar";
+import AdminDashboardLayout from "@/components/admin-dashboard/AdminDashboardLayout";
 import toast from "react-hot-toast";
 import { useAuthStore } from "@/stores/useAuthStore";
 
@@ -33,19 +32,13 @@ export default function AdminLogoutPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F2E9]">
-      <AdminSidebar />
-
-      <div className="flex flex-1 flex-col">
-        <NavBar />
-
-        <div className="flex flex-1 items-center justify-center">
-          <LogoutConfirm
-            onConfirm={handleLogout}
-            onCancel={() => router.back()}
-          />
-        </div>
+    <AdminDashboardLayout>
+      <div className="flex min-h-[70vh] items-center justify-center">
+        <LogoutConfirm
+          onConfirm={handleLogout}
+          onCancel={() => router.back()}
+        />
       </div>
-    </div>
+    </AdminDashboardLayout>
   );
 }

@@ -10,6 +10,7 @@ import {
 import toast from "react-hot-toast";
 import Link from "next/link";
 import { lora } from "@/lib/fonts";
+import { resolveImage } from "@/lib/resolveImage";
 
 const AdminLeadDetailPage = () => {
   const router = useRouter();
@@ -204,13 +205,13 @@ const AdminLeadDetailPage = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 py-3 sm:pl-4">
-                  <CheckCircle className="h-4 w-4 text-[#D79A2C] mt-0.5" />
-                  <div>
-                    <div className="text-xs text-[#9AA3AB]">Credits required</div>
-                    <div className="text-sm font-medium text-[#1C2B22]">{lead.creditsRequired}</div>
+                  <div className="flex items-start gap-3 py-3 sm:pl-4">
+                    <CheckCircle className="h-4 w-4 text-[#D79A2C] mt-0.5" />
+                    <div>
+                      <div className="text-xs text-[#9AA3AB]">Access mode</div>
+                      <div className="text-sm font-medium text-[#1C2B22]">Direct Admin Review</div>
+                    </div>
                   </div>
-                </div>
               </div>
 
               {lead.additionalRequirements && (
@@ -276,33 +277,33 @@ const AdminLeadDetailPage = () => {
               </div>
             )}
 
-            {/* Unlock History */}
-            <div className="bg-white rounded-lg p-6 border border-[#1C2B22]/10">
-              <h2 className={`${lora.className} text-lg font-semibold text-[#1C2B22] mb-4`}>Unlock history</h2>
+            {/* Interested Tutors / Unlock History */}
+            <div className="bg-white rounded-lg p-4 sm:p-6 border border-[#1C2B22]/10">
+              <h2 className={`${lora.className} text-lg font-semibold text-[#1C2B22] mb-4`}>Interested Tutors</h2>
 
               {unlocks.length > 0 ? (
                 <div className="divide-y divide-[#1C2B22]/[.06]">
                   {unlocks.map((unlock: any) => (
-                    <div key={unlock._id} className="py-4 first:pt-0 last:pb-0">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="flex items-center gap-3">
-                          {unlock.tutorId?.profilePicture ? (
+                    <div key={unlock._id} className="py-4 first:pt-0 last:pb-0 space-y-3">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {unlock.tutorId?.profileImage || unlock.tutorId?.profilePicture ? (
                             <img
-                              src={unlock.tutorId.profilePicture}
+                              src={resolveImage(unlock.tutorId.profileImage || unlock.tutorId.profilePicture)}
                               alt={unlock.tutorId.fullName}
-                              className="w-9 h-9 rounded-full object-cover"
+                              className="w-10 h-10 rounded-full object-cover shrink-0 border border-[#1C2B22]/10"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-full bg-[#F7F2E9] flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-full bg-[#F7F2E9] flex items-center justify-center shrink-0">
                               <User className="h-4 w-4 text-[#D79A2C]" />
                             </div>
                           )}
-                          <div>
-                            <h3 className="text-sm font-semibold text-[#1C2B22]">{unlock.tutorId?.fullName || 'Unknown tutor'}</h3>
-                            <p className="text-xs text-[#9AA3AB]">{unlock.tutorId?.email || 'N/A'}</p>
+                          <div className="min-w-0">
+                            <h3 className="text-sm font-semibold text-[#1C2B22] truncate">{unlock.tutorId?.fullName || 'Unknown tutor'}</h3>
+                            <p className="text-xs text-[#58646C] break-all">{unlock.tutorId?.email || 'N/A'}</p>
                           </div>
                         </div>
-                        <div className="text-right">
+                        <div className="text-right shrink-0">
                           <div className="text-xs text-[#9AA3AB]">
                             {new Date(unlock.unlockedAt).toLocaleDateString()}
                           </div>
@@ -312,20 +313,25 @@ const AdminLeadDetailPage = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between mt-3 text-sm">
-                        <div className="flex items-center gap-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <div className="flex flex-wrap items-center gap-4">
                           {unlock.tutorId?.phone && (
                             <a
                               href={`tel:${unlock.tutorId.phone}`}
-                              className="flex items-center gap-1 text-[#1F6F54] hover:underline"
+                              className="flex items-center gap-1 text-[#1F6F54] font-medium hover:underline"
                             >
-                              <Phone className="h-3 w-3" />
+                              <Phone className="h-3.5 w-3.5" />
                               {unlock.tutorId.phone}
                             </a>
                           )}
-                          <span className="text-[#58646C]">
-                            {unlock.creditsUsed} credit{unlock.creditsUsed !== 1 ? 's' : ''} used
-                          </span>
+                          {unlock.tutorId?._id && (
+                            <Link
+                              href={`/admin/users/tutors/${unlock.tutorId._id}`}
+                              className="text-xs font-semibold text-[#8a5f18] hover:underline"
+                            >
+                              View Full Profile →
+                            </Link>
+                          )}
                         </div>
                         <span className={`text-xs font-semibold capitalize ${
                           unlock.status === 'converted' ? 'text-[#1F6F54]' :
@@ -336,6 +342,31 @@ const AdminLeadDetailPage = () => {
                         }`}>
                           {unlock.status.replace('_', ' ')}
                         </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 rounded-md bg-[#F7F2E9] p-3 text-xs text-[#58646C]">
+                        <div>
+                          <span className="font-semibold text-[#1C2B22]">Qualification: </span>
+                          {unlock.tutorId?.qualification || 'N/A'}{unlock.tutorId?.college ? ` (${unlock.tutorId.college})` : ''}
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#1C2B22]">Experience: </span>
+                          {unlock.tutorId?.yearsOfExperience ?? 0} yrs
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#1C2B22]">Location: </span>
+                          {[unlock.tutorId?.location?.area, unlock.tutorId?.location?.city].filter(Boolean).join(', ') || 'N/A'}
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#1C2B22]">Mode: </span>
+                          <span className="capitalize">{unlock.tutorId?.teachingMode || 'N/A'}</span>
+                        </div>
+                        {unlock.tutorId?.subjects?.length > 0 && (
+                          <div className="sm:col-span-2">
+                            <span className="font-semibold text-[#1C2B22]">Subjects: </span>
+                            {unlock.tutorId.subjects.join(', ')}
+                          </div>
+                        )}
                       </div>
 
                       {unlock.notes && (

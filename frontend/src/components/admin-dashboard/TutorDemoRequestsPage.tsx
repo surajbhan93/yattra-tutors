@@ -11,8 +11,43 @@ import {
   Zap, DollarSign, Award, ExternalLink, Edit
 } from "lucide-react";
 import Link from "next/link";
+import { resolveImage } from "@/lib/resolveImage";
 
 /* ---------------- TYPES ---------------- */
+interface TutorProfile {
+  _id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  profileImage?: string;
+  profilePicture?: string;
+  bio?: string;
+  headline?: string;
+  gender?: string;
+  qualification?: string;
+  college?: string;
+  certifications?: string[];
+  yearsOfExperience?: number;
+  experienceDescription?: string;
+  subjects?: string[];
+  languages?: string[];
+  classesTaught?: string[];
+  location?: {
+    city?: string;
+    area?: string;
+    state?: string;
+    pincode?: string;
+  };
+  price?: number;
+  priceType?: string;
+  teachingMode?: string;
+  availability?: string;
+  rating?: number;
+  status?: string;
+  isProfileComplete?: boolean;
+  isDocumentsVerified?: boolean;
+}
+
 interface LeadUnlock {
   _id: string;
   leadId: {
@@ -31,14 +66,7 @@ interface LeadUnlock {
     parentPhone?: string;
     parentEmail?: string;
   };
-  tutorId: {
-    _id: string;
-    fullName: string;
-    phone: string;
-    email: string;
-    subjects?: string[];
-    profilePicture?: string;
-  };
+  tutorId: TutorProfile;
   creditsUsed: number;
   status: "new" | "contacted" | "response_received" | "demo_scheduled" | "demo_completed" | "converted" | "lost";
   unlockedAt: string;
@@ -157,26 +185,26 @@ export default function TutorDemoRequestsPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-5 sm:space-y-6">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Lead Unlock Requests
           </h1>
-          <p className="mt-2 text-slate-600 text-lg">
+          <p className="mt-1 sm:mt-2 text-slate-600 text-sm sm:text-lg">
             Track tutors who unlocked leads and their progress
           </p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-slate-200 rounded-xl shadow-sm">
+        <div className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-slate-200 rounded-xl shadow-sm self-start md:self-auto">
           <Zap className="text-purple-600" size={20} />
           <span className="font-semibold text-slate-700">{stats.total} Total Unlocks</span>
         </div>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <StatCard label="Total" value={stats.total} color="indigo" icon={Target} />
         <StatCard label="New" value={stats.new} color="blue" icon={Bell} />
         <StatCard label="Contacted" value={stats.contacted} color="purple" icon={MessageSquare} />
@@ -201,7 +229,7 @@ export default function TutorDemoRequestsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-3 border-2 border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium cursor-pointer bg-white min-w-[200px]"
+            className="w-full md:w-auto px-4 py-3 border-2 border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium cursor-pointer bg-white md:min-w-[200px]"
           >
             <option value="all">All Statuses</option>
             <option value="new">New</option>
@@ -251,7 +279,7 @@ export default function TutorDemoRequestsPage() {
                 </div>
 
                 {/* Lead Details */}
-                <div className="flex items-center gap-4 text-sm">
+                <div className="flex flex-wrap items-center gap-4 text-sm">
                   <div className="flex items-center gap-1.5 text-slate-600">
                     <DollarSign size={14} className="text-emerald-500" />
                     <span>₹{unlock.leadId?.budget?.toLocaleString()}/{unlock.leadId?.budgetType === 'per_hour' ? 'hr' : 'month'}</span>
@@ -260,57 +288,116 @@ export default function TutorDemoRequestsPage() {
                     <BookOpen size={14} className="text-blue-500" />
                     <span className="capitalize">{unlock.leadId?.teachingMode}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-slate-600">
-                    <Zap size={14} className="text-amber-500" />
-                    <span>{unlock.creditsUsed} credits</span>
-                  </div>
                 </div>
 
                 <hr />
 
-                {/* Tutor Info */}
-                <div className="space-y-2">
-                  <p className="text-xs font-bold text-indigo-600 uppercase">Tutor</p>
+                {/* Tutor Full Profile & Contact */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-indigo-600 uppercase">Tutor Contact &amp; Full Profile</p>
+                    {unlock.tutorId?.status && (
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold capitalize ${
+                        unlock.tutorId.status === 'approved'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : unlock.tutorId.status === 'rejected'
+                          ? 'bg-rose-100 text-rose-700'
+                          : 'bg-amber-100 text-amber-700'
+                      }`}>
+                        {unlock.tutorId.status}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex items-start gap-3">
-                    {unlock.tutorId?.profilePicture ? (
+                    {unlock.tutorId?.profileImage || unlock.tutorId?.profilePicture ? (
                       <img 
-                        src={unlock.tutorId.profilePicture} 
+                        src={resolveImage(unlock.tutorId.profileImage || unlock.tutorId.profilePicture)} 
                         alt={unlock.tutorId.fullName}
-                        className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+                        className="w-12 h-12 rounded-lg object-cover flex-shrink-0 border border-slate-200"
                       />
                     ) : (
                       <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black flex-shrink-0">
-                        {unlock.tutorId?.fullName?.charAt(0).toUpperCase()}
+                        {unlock.tutorId?.fullName?.charAt(0).toUpperCase() || "T"}
                       </div>
                     )}
-                    <div className="flex-1">
-                      <p className="font-bold text-slate-900">{unlock.tutorId?.fullName}</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-bold text-slate-900 truncate">{unlock.tutorId?.fullName}</p>
+                      {unlock.tutorId?.headline && (
+                        <p className="text-xs text-slate-500 truncate">{unlock.tutorId.headline}</p>
+                      )}
                       <div className="flex flex-col gap-1 mt-1">
                         {unlock.tutorId?.phone && (
                           <a 
                             href={`tel:${unlock.tutorId.phone}`}
-                            className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-indigo-600"
+                            className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
                           >
-                            <Phone size={12} />
+                            <Phone size={12} className="shrink-0" />
                             <span>{unlock.tutorId.phone}</span>
                           </a>
                         )}
                         {unlock.tutorId?.email && (
                           <a 
                             href={`mailto:${unlock.tutorId.email}`}
-                            className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-indigo-600"
+                            className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-indigo-600 break-all"
                           >
-                            <Mail size={12} />
+                            <Mail size={12} className="shrink-0" />
                             <span>{unlock.tutorId.email}</span>
                           </a>
                         )}
                       </div>
                     </div>
-                    <Link href={`/admin/users/tutors/${unlock.tutorId?._id}`}>
-                      <button className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
-                        <ExternalLink size={16} className="text-slate-400" />
-                      </button>
-                    </Link>
+                    {unlock.tutorId?._id && (
+                      <Link
+                        href={`/admin/users/tutors/${unlock.tutorId._id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold transition-colors shrink-0"
+                      >
+                        <span>Full Profile</span>
+                        <ExternalLink size={12} />
+                      </Link>
+                    )}
+                  </div>
+
+                  {/* Full Profile Summary Grid */}
+                  <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                    <div>
+                      <span className="font-semibold text-slate-500">Qualification: </span>
+                      <span>{unlock.tutorId?.qualification || "N/A"}{unlock.tutorId?.college ? ` (${unlock.tutorId.college})` : ""}</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-500">Experience: </span>
+                      <span>{unlock.tutorId?.yearsOfExperience ?? 0} yrs</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-500">Location: </span>
+                      <span>
+                        {[unlock.tutorId?.location?.area, unlock.tutorId?.location?.city, unlock.tutorId?.location?.state].filter(Boolean).join(", ") || "N/A"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-500">Mode &amp; Fee: </span>
+                      <span className="capitalize">
+                        {unlock.tutorId?.teachingMode || "N/A"}
+                        {unlock.tutorId?.price ? ` · ₹${unlock.tutorId.price}/${unlock.tutorId.priceType === "per_month" ? "mo" : "hr"}` : ""}
+                      </span>
+                    </div>
+                    {unlock.tutorId?.subjects && unlock.tutorId.subjects.length > 0 && (
+                      <div className="sm:col-span-2">
+                        <span className="font-semibold text-slate-500">Subjects: </span>
+                        <span>{unlock.tutorId.subjects.join(", ")}</span>
+                      </div>
+                    )}
+                    {unlock.tutorId?.classesTaught && unlock.tutorId.classesTaught.length > 0 && (
+                      <div className="sm:col-span-2">
+                        <span className="font-semibold text-slate-500">Classes: </span>
+                        <span>{unlock.tutorId.classesTaught.join(", ")}</span>
+                      </div>
+                    )}
+                    {unlock.tutorId?.bio && (
+                      <div className="sm:col-span-2 text-slate-600 line-clamp-2">
+                        <span className="font-semibold text-slate-500">Bio: </span>
+                        <span>{unlock.tutorId.bio}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 

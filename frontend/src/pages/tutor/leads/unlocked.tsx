@@ -159,11 +159,11 @@ const UnlockedLeadsPage = () => {
                     <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
-                        <span>Unlocked {new Date(unlock.unlockedAt).toLocaleDateString()}</span>
+                        <span>Applied {new Date(unlock.unlockedAt).toLocaleDateString()}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <CheckCircle2 className="h-4 w-4 text-green-600" />
-                        <span className="text-green-700 font-medium">{unlock.creditsUsed} Credit{unlock.creditsUsed !== 1 ? 's' : ''} Used</span>
+                        <span className="text-green-700 font-medium">Profile Shared with Admin</span>
                       </div>
                     </div>
 

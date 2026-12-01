@@ -32,6 +32,7 @@ export interface StudentLead {
   expiryDate: string;
   createdAt: string;
   updatedAt: string;
+  isUnlocked?: boolean;
   // Populated parent info (only after unlock)
   parent?: {
     fullName: string;

@@ -14,9 +14,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
     <div className="flex min-h-screen w-full bg-gray-50 font-sans">
       <AdminSidebar />
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8">
+      <main className="min-w-0 flex-1 overflow-x-hidden px-3 pt-20 pb-6 sm:px-6 lg:px-8 lg:pt-8">
         {title && (
-          <h1 className="mb-6 text-2xl font-bold text-gray-900">
+          <h1 className="mb-6 text-xl font-bold text-gray-900 sm:text-2xl">
             {title}
           </h1>
         )}

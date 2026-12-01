@@ -145,13 +145,13 @@ const AdminLeadsPage = () => {
     <AdminDashboardLayout>
       <div className="space-y-6 p-6 bg-[#F7F2E9] min-h-screen">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className={`${lora.className} text-2xl font-semibold text-[#1C2B22]`}>Student leads</h1>
             <p className="text-sm text-[#58646C] mt-1">Manage student requirements and tutoring opportunities</p>
           </div>
           <Link href="/admin/create-lead">
-            <button className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#D79A2C] text-sm font-semibold text-[#17261D] hover:bg-[#c4891f] transition-colors">
+            <button className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#D79A2C] text-sm font-semibold text-[#17261D] hover:bg-[#c4891f] transition-colors">
               <Plus className="h-4 w-4" />
               Add lead
             </button>
@@ -159,7 +159,7 @@ const AdminLeadsPage = () => {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-x divide-[#1C2B22]/10 rounded-lg border border-[#1C2B22]/10 bg-white">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1C2B22]/10 rounded-lg border border-[#1C2B22]/10 bg-white">
           <div className="p-5">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs text-[#9AA3AB]">Total leads</span>
@@ -195,7 +195,7 @@ const AdminLeadsPage = () => {
 
         {/* Filters & Search */}
         <div className="bg-white rounded-lg p-4 border border-[#1C2B22]/10">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9AA3AB]" />
               <input
@@ -207,22 +207,24 @@ const AdminLeadsPage = () => {
               />
             </div>
 
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-md border border-[#1C2B22]/15 px-3 py-2 text-sm text-[#1C2B22] outline-none focus:border-[#D79A2C]"
-            >
-              <option value="">All status</option>
-              <option value="new">New</option>
-              <option value="active">Active</option>
-              <option value="assigned">Assigned</option>
-              <option value="closed">Closed</option>
-              <option value="expired">Expired</option>
-            </select>
+            <div className="flex items-center gap-2">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="flex-1 sm:flex-none rounded-md border border-[#1C2B22]/15 px-3 py-2 text-sm text-[#1C2B22] outline-none focus:border-[#D79A2C]"
+              >
+                <option value="">All status</option>
+                <option value="new">New</option>
+                <option value="active">Active</option>
+                <option value="assigned">Assigned</option>
+                <option value="closed">Closed</option>
+                <option value="expired">Expired</option>
+              </select>
 
-            <button className="p-2 rounded-md border border-[#1C2B22]/15 hover:border-[#D79A2C]/50 transition-colors">
-              <Download className="h-4 w-4 text-[#58646C]" />
-            </button>
+              <button className="p-2 rounded-md border border-[#1C2B22]/15 hover:border-[#D79A2C]/50 transition-colors shrink-0">
+                <Download className="h-4 w-4 text-[#58646C]" />
+              </button>
+            </div>
           </div>
         </div>
 

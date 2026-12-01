@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import NavBar from "@/components/navbar/NavBar";
 import { getAllAdminPayments } from "@/lib/adminPayments.api";
 import AdminDashboardLayout from "@/components/admin-dashboard/AdminDashboardLayout";
 import { lora } from "@/lib/fonts";
@@ -34,26 +33,25 @@ export default function AdminPaymentsPage() {
 
   if (loading)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F2E9]">
-        <p className="text-sm text-[#58646C]">Loading payments...</p>
-      </div>
+      <AdminDashboardLayout>
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <p className="text-sm text-[#58646C]">Loading payments...</p>
+        </div>
+      </AdminDashboardLayout>
     );
 
   return (
-    <div className="min-h-screen bg-[#F7F2E9]">
-      <NavBar />
+    <AdminDashboardLayout>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1C2B22]/10 pb-4">
+          <h1 className={`${lora.className} text-2xl font-semibold text-[#1C2B22]`}>
+            Payment logs
+          </h1>
+          <span className="text-xs text-[#9AA3AB]">{payments.length} records</span>
+        </div>
 
-      <AdminDashboardLayout>
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-          <div className="mb-6 flex items-baseline justify-between border-b border-[#1C2B22]/10 pb-4">
-            <h1 className={`${lora.className} text-2xl font-semibold text-[#1C2B22]`}>
-              Payment logs
-            </h1>
-            <span className="text-xs text-[#9AA3AB]">{payments.length} records</span>
-          </div>
-
-          <div className="overflow-x-auto rounded-md border border-[#1C2B22]/10 bg-white">
-            <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-md border border-[#1C2B22]/10 bg-white">
+          <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="border-b border-[#1C2B22]/10 text-left text-xs font-semibold uppercase tracking-wide text-[#58646C]">
                   <th className="p-3">Parent</th>
@@ -103,8 +101,7 @@ export default function AdminPaymentsPage() {
               </tbody>
             </table>
           </div>
-        </main>
-      </AdminDashboardLayout>
-    </div>
+      </div>
+    </AdminDashboardLayout>
   );
 }

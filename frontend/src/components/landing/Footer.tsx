@@ -287,7 +287,7 @@ const socialLinks = [
   { icon: <FaWhatsapp />, href: "https://wa.me/916363453870", label: "WhatsApp" },
   { icon: <FaFacebookF />, href: "https://facebook.com", label: "Facebook" },
   { icon: <FaInstagram />, href: "https://www.instagram.com/yattratutors/", label: "Instagram" },
-  { icon: <FaLinkedinIn />, href: "https://www.linkedin.com/company/mentorsetu/", label: "LinkedIn" },
+  // { icon: <FaLinkedinIn />, href: "https://www.linkedin.com/company/mentorsetu/", label: "LinkedIn" },
   { icon: <FaYoutube />, href: "https://www.youtube.com/@yattratutors", label: "YouTube" },
   { icon: <FaTwitter />, href: "https://x.com/yattratutors", label: "Twitter" },
 ];

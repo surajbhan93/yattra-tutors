@@ -57,7 +57,7 @@ export default function AdminTestimonialsPage() {
 
   return (
     <AdminDashboardLayout>
-      <div className="bg-[#F7F2E9] p-6">
+      <div className="rounded-lg bg-[#F7F2E9] p-4 sm:p-6">
         {/* Page Heading */}
         <div className="mb-6 border-b border-[#1C2B22]/10 pb-5">
           <h1 className={`${lora.className} text-2xl font-semibold text-[#1C2B22]`}>
@@ -74,7 +74,7 @@ export default function AdminTestimonialsPage() {
         ) : (
           <div className="divide-y divide-[#1C2B22]/8 rounded-md border border-[#1C2B22]/10 bg-white">
             {testimonials.map((t) => (
-              <div key={t._id} className="flex gap-4 p-5">
+              <div key={t._id} className="flex flex-col sm:flex-row gap-4 p-4 sm:p-5">
                 {/* Image */}
                 <img
                   src={resolveImage(t.image)}

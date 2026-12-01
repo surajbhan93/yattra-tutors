@@ -359,25 +359,25 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6 p-6 bg-slate-50 min-h-screen">
+    <div className="space-y-5 sm:space-y-6">
       
       {/* HEADER with Metrics Banner */}
       <div className="relative">
         {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl opacity-10 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl opacity-10 blur-3xl pointer-events-none" />
         
-        <div className="relative bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-lg">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl">
-                  <Rocket className="text-white" size={28} />
+        <div className="relative bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-lg">
+          <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 sm:gap-6">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shrink-0">
+                  <Rocket className="text-white w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
-                <div>
-                  <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+                <div className="min-w-0">
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight truncate">
                     Admin Dashboard
                   </h1>
-                  <p className="text-slate-600 text-sm mt-1">
+                  <p className="text-slate-600 text-xs sm:text-sm mt-0.5 sm:mt-1">
                     Real-time analytics and platform insights
                   </p>
                 </div>
@@ -385,28 +385,28 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Live Metrics Banner */}
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 border-2 border-emerald-200 rounded-xl">
-                <Activity className="text-emerald-600 animate-pulse" size={20} />
-                <div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 xl:flex xl:flex-wrap">
+              <div className="flex items-center gap-2.5 px-3.5 py-2 bg-emerald-50 border-2 border-emerald-200 rounded-xl">
+                <Activity className="text-emerald-600 animate-pulse shrink-0" size={18} />
+                <div className="min-w-0">
                   <p className="text-xs text-emerald-600 font-semibold">Live Data</p>
-                  <p className="text-lg font-black text-emerald-900">{stats?.activity.todayRegistrations || 0}</p>
+                  <p className="text-base sm:text-lg font-black text-emerald-900">{stats?.activity.todayRegistrations || 0}</p>
                 </div>
               </div>
               
-              <div className="flex items-center gap-2 px-4 py-2 bg-indigo-50 border-2 border-indigo-200 rounded-xl">
-                <Zap className="text-indigo-600" size={20} />
-                <div>
+              <div className="flex items-center gap-2.5 px-3.5 py-2 bg-indigo-50 border-2 border-indigo-200 rounded-xl">
+                <Zap className="text-indigo-600 shrink-0" size={18} />
+                <div className="min-w-0">
                   <p className="text-xs text-indigo-600 font-semibold">Today</p>
-                  <p className="text-lg font-black text-indigo-900">{stats?.activity.todayDemoRequests || 0} Demos</p>
+                  <p className="text-base sm:text-lg font-black text-indigo-900">{stats?.activity.todayDemoRequests || 0} Demos</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 px-4 py-2 bg-amber-50 border-2 border-amber-200 rounded-xl">
-                <Target className="text-amber-600" size={20} />
-                <div>
+              <div className="flex items-center gap-2.5 px-3.5 py-2 bg-amber-50 border-2 border-amber-200 rounded-xl">
+                <Target className="text-amber-600 shrink-0" size={18} />
+                <div className="min-w-0">
                   <p className="text-xs text-amber-600 font-semibold">Conversion</p>
-                  <p className="text-lg font-black text-amber-900">{stats?.demoRequests.conversionRate || 0}%</p>
+                  <p className="text-base sm:text-lg font-black text-amber-900">{stats?.demoRequests.conversionRate || 0}%</p>
                 </div>
               </div>
             </div>
@@ -415,7 +415,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* MAIN STATS GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         <StatCardWithGrowth
           title="Total Tutors"
           value={stats?.tutors.total || 0}
@@ -453,7 +453,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* SECONDARY STATS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <MiniStatCard
           title="Approved Tutors"
           value={stats?.tutors.approved || 0}
@@ -481,138 +481,150 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* CHARTS GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
         
         {/* Tutor Status Distribution */}
-        <Link href="/admin/applications">
-          <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all cursor-pointer group">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <BarChart3 className="text-indigo-600" />
-                Tutor Status Distribution
+        <Link href="/admin/applications" className="min-w-0 block">
+          <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all cursor-pointer group min-w-0">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2 min-w-0">
+                <BarChart3 className="text-indigo-600 shrink-0" />
+                <span className="truncate">Tutor Status Distribution</span>
               </h3>
-              <ArrowUpRight className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" size={20} />
+              <ArrowUpRight className="text-slate-400 shrink-0 group-hover:text-indigo-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" size={20} />
             </div>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={tutorStatusData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, value }) => `${name}: ${value}`}
-                  outerRadius={100}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {tutorStatusData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            <div className="w-full h-[260px] sm:h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={tutorStatusData}
+                    cx="50%"
+                    cy="48%"
+                    innerRadius="38%"
+                    outerRadius="68%"
+                    labelLine={false}
+                    label={({ name, value }) => (value > 0 ? `${name}: ${value}` : "")}
+                    fill="#8884d8"
+                    dataKey="value"
+                  >
+                    {tutorStatusData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </Link>
 
         {/* Demo Request Status */}
-        <Link href="/admin/parent-demo-requests">
-          <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all cursor-pointer group">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <BarChart3 className="text-emerald-600" />
-                Demo Request Pipeline
+        <Link href="/admin/parent-demo-requests" className="min-w-0 block">
+          <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all cursor-pointer group min-w-0">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h3 className="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2 min-w-0">
+                <BarChart3 className="text-emerald-600 shrink-0" />
+                <span className="truncate">Demo Request Pipeline</span>
               </h3>
-              <ArrowUpRight className="text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" size={20} />
+              <ArrowUpRight className="text-slate-400 shrink-0 group-hover:text-emerald-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" size={20} />
             </div>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={demoRequestStatusData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="count" fill="#10b981" radius={[8, 8, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <div className="w-full h-[260px] sm:h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={demoRequestStatusData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip />
+                  <Bar dataKey="count" fill="#10b981" radius={[8, 8, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </Link>
 
         {/* Platform Overview */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-shadow lg:col-span-2">
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <TrendingUp className="text-purple-600" />
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow xl:col-span-2 min-w-0">
+          <h3 className="text-base sm:text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <TrendingUp className="text-purple-600 shrink-0" />
             Platform Overview
           </h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={overviewData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="total" fill="#6366f1" name="Total" radius={[8, 8, 0, 0]} />
-              <Bar dataKey="approved" fill="#10b981" name="Active/Approved" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <div className="w-full h-[260px] sm:h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={overviewData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="total" fill="#6366f1" name="Total" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="approved" fill="#10b981" name="Active/Approved" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         {/* 7-Day Growth Trend */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-shadow lg:col-span-2">
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <TrendingUp className="text-blue-600" />
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow xl:col-span-2 min-w-0">
+          <h3 className="text-base sm:text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <TrendingUp className="text-blue-600 shrink-0" />
             7-Day Growth Trend
           </h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <AreaChart data={growthTrendData}>
-              <defs>
-                <linearGradient id="colorTutors" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.8}/>
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
-                </linearGradient>
-                <linearGradient id="colorParents" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#ec4899" stopOpacity={0.8}/>
-                  <stop offset="95%" stopColor="#ec4899" stopOpacity={0}/>
-                </linearGradient>
-                <linearGradient id="colorDemos" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.8}/>
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Area type="monotone" dataKey="tutors" stroke="#6366f1" fillOpacity={1} fill="url(#colorTutors)" name="Tutors" />
-              <Area type="monotone" dataKey="parents" stroke="#ec4899" fillOpacity={1} fill="url(#colorParents)" name="Parents" />
-              <Area type="monotone" dataKey="demos" stroke="#10b981" fillOpacity={1} fill="url(#colorDemos)" name="Demos" />
-            </AreaChart>
-          </ResponsiveContainer>
+          <div className="w-full h-[260px] sm:h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={growthTrendData}>
+                <defs>
+                  <linearGradient id="colorTutors" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorParents" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#ec4899" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="#ec4899" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorDemos" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Legend />
+                <Area type="monotone" dataKey="tutors" stroke="#6366f1" fillOpacity={1} fill="url(#colorTutors)" name="Tutors" />
+                <Area type="monotone" dataKey="parents" stroke="#ec4899" fillOpacity={1} fill="url(#colorParents)" name="Parents" />
+                <Area type="monotone" dataKey="demos" stroke="#10b981" fillOpacity={1} fill="url(#colorDemos)" name="Demos" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         {/* Geographic Distribution */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-shadow">
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <MapPin className="text-rose-600" />
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow min-w-0">
+          <h3 className="text-base sm:text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <MapPin className="text-rose-600 shrink-0" />
             Top Cities
           </h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={geographicData} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" />
-              <YAxis dataKey="city" type="category" width={100} />
-              <Tooltip />
-              <Bar dataKey="count" fill="#f43f5e" radius={[0, 8, 8, 0]}>
-                {geographicData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={`hsl(${340 + index * 10}, 70%, ${60 - index * 3}%)`} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          <div className="w-full h-[260px] sm:h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={geographicData} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" tick={{ fontSize: 12 }} />
+                <YAxis dataKey="city" type="category" width={85} tick={{ fontSize: 11 }} />
+                <Tooltip />
+                <Bar dataKey="count" fill="#f43f5e" radius={[0, 8, 8, 0]}>
+                  {geographicData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={`hsl(${340 + index * 10}, 70%, ${60 - index * 3}%)`} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         {/* Conversion Funnel */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-shadow">
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-shadow min-w-0">
           <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
             <Target className="text-indigo-600" />
             Conversion Funnel
@@ -647,31 +659,31 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* ACTIVITY FEED & INSIGHTS */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
         
         {/* Recent Activity Feed */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border-2 border-slate-200 shadow-sm">
-          <div className="p-6 border-b-2 border-slate-100 flex items-center justify-between">
+        <div className="xl:col-span-2 bg-white rounded-2xl border-2 border-slate-200 shadow-sm min-w-0">
+          <div className="p-4 sm:p-6 border-b-2 border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-purple-100 rounded-lg">
+              <div className="p-2 bg-purple-100 rounded-lg shrink-0">
                 <Activity className="text-purple-600" size={20} />
               </div>
-              <div>
-                <h2 className="text-2xl font-bold text-slate-900">Recent Activity</h2>
-                <p className="text-slate-500 text-sm mt-1">Latest platform activities</p>
+              <div className="min-w-0">
+                <h2 className="text-lg sm:text-2xl font-bold text-slate-900">Recent Activity</h2>
+                <p className="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Latest platform activities</p>
               </div>
             </div>
           </div>
           
-          <div className="p-6 space-y-4">
+          <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
             {recentActivities.length > 0 ? (
               recentActivities.map((activity) => (
-                <div key={activity.id} className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
-                  <div className={`p-2 rounded-lg bg-slate-100`}>
+                <div key={activity.id} className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                  <div className="p-2 rounded-lg bg-slate-100 shrink-0">
                     <activity.icon className={activity.color} size={20} />
                   </div>
-                  <div className="flex-1">
-                    <p className="font-semibold text-slate-900">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-slate-900 text-sm sm:text-base break-words">
                       {activity.user} <span className="font-normal text-slate-600">{activity.action}</span>
                     </p>
                     <p className="text-xs text-slate-500 mt-1">
@@ -683,7 +695,7 @@ export default function AdminDashboardPage() {
                       })}
                     </p>
                   </div>
-                  <span className="text-xs px-2 py-1 bg-slate-100 rounded-full text-slate-600 font-medium capitalize">
+                  <span className="text-xs px-2 py-1 bg-slate-100 rounded-full text-slate-600 font-medium capitalize shrink-0">
                     {activity.type}
                   </span>
                 </div>
@@ -749,35 +761,35 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* MONETIZATION CTA */}
-      <Link href="/admin/monetization">
-        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition-all cursor-pointer group">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <DollarSign className="w-10 h-10" />
-                <h2 className="text-3xl font-black">Monetization Analytics</h2>
+      <Link href="/admin/monetization" className="block">
+        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-2xl p-5 sm:p-8 text-white shadow-xl hover:shadow-2xl transition-all cursor-pointer group">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 mb-2">
+                <DollarSign className="w-7 h-7 sm:w-10 sm:h-10 shrink-0" />
+                <h2 className="text-xl sm:text-3xl font-black">Monetization Analytics</h2>
               </div>
-              <p className="text-amber-50 text-lg mb-4">
+              <p className="text-amber-50 text-sm sm:text-lg mb-4">
                 View detailed revenue reports, subscription analytics, and credit sales performance
               </p>
-              <div className="flex flex-wrap gap-4">
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
-                  <p className="text-xs text-amber-100 uppercase tracking-wide">Revenue Trends</p>
-                  <p className="text-2xl font-bold">📈</p>
+              <div className="flex flex-wrap gap-3 sm:gap-4">
+                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-2 sm:px-4">
+                  <p className="text-[11px] sm:text-xs text-amber-100 uppercase tracking-wide">Revenue Trends</p>
+                  <p className="text-xl sm:text-2xl font-bold">📈</p>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
-                  <p className="text-xs text-amber-100 uppercase tracking-wide">Credit Analytics</p>
-                  <p className="text-2xl font-bold">⚡</p>
+                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-2 sm:px-4">
+                  <p className="text-[11px] sm:text-xs text-amber-100 uppercase tracking-wide">Credit Analytics</p>
+                  <p className="text-xl sm:text-2xl font-bold">⚡</p>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
-                  <p className="text-xs text-amber-100 uppercase tracking-wide">Subscription Data</p>
-                  <p className="text-2xl font-bold">👥</p>
+                <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-2 sm:px-4">
+                  <p className="text-[11px] sm:text-xs text-amber-100 uppercase tracking-wide">Subscription Data</p>
+                  <p className="text-xl sm:text-2xl font-bold">👥</p>
                 </div>
               </div>
             </div>
-            <div className="hidden md:block">
-              <div className="bg-white/20 backdrop-blur-sm rounded-full p-6 group-hover:bg-white/30 transition-all">
-                <ArrowUpRight className="w-12 h-12 group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
+            <div className="hidden md:block shrink-0">
+              <div className="bg-white/20 backdrop-blur-sm rounded-full p-5 group-hover:bg-white/30 transition-all">
+                <ArrowUpRight className="w-10 h-10 group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
               </div>
             </div>
           </div>
@@ -785,18 +797,18 @@ export default function AdminDashboardPage() {
       </Link>
 
       {/* MAIN CONTENT GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
         
         {/* RECENT TUTORS */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm">
-          <div className="p-6 border-b-2 border-slate-100 flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900">Recent Tutors</h2>
-              <p className="text-slate-500 text-sm mt-1">Latest tutor registrations</p>
+        <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm min-w-0">
+          <div className="p-4 sm:p-6 border-b-2 border-slate-100 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-2xl font-bold text-slate-900 truncate">Recent Tutors</h2>
+              <p className="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Latest tutor registrations</p>
             </div>
             <Link 
               href="/admin/applications"
-              className="flex items-center gap-1 text-indigo-600 hover:text-indigo-700 font-semibold text-sm"
+              className="flex items-center gap-1 text-indigo-600 hover:text-indigo-700 font-semibold text-xs sm:text-sm shrink-0"
             >
               View All
               <ArrowUpRight size={16} />
@@ -808,7 +820,7 @@ export default function AdminDashboardPage() {
               <Link
                 key={tutor._id}
                 href={`/admin/applications/${tutor._id}`}
-                className="p-5 flex items-center gap-4 hover:bg-slate-50 transition-colors group"
+                className="p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 hover:bg-slate-50 transition-colors group"
               >
                 {/* Avatar */}
                 {tutor.profileImage ? (
@@ -855,15 +867,15 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* RECENT PARENTS */}
-        <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm">
-          <div className="p-6 border-b-2 border-slate-100 flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900">Recent Parents</h2>
-              <p className="text-slate-500 text-sm mt-1">Latest parent registrations</p>
+        <div className="bg-white rounded-2xl border-2 border-slate-200 shadow-sm min-w-0">
+          <div className="p-4 sm:p-6 border-b-2 border-slate-100 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-2xl font-bold text-slate-900 truncate">Recent Parents</h2>
+              <p className="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Latest parent registrations</p>
             </div>
             <Link 
               href="/admin/parents"
-              className="flex items-center gap-1 text-rose-600 hover:text-rose-700 font-semibold text-sm"
+              className="flex items-center gap-1 text-rose-600 hover:text-rose-700 font-semibold text-xs sm:text-sm shrink-0"
             >
               View All
               <ArrowUpRight size={16} />
@@ -874,7 +886,7 @@ export default function AdminDashboardPage() {
             {parents.slice(0, 5).map((parent) => (
               <div
                 key={parent._id}
-                className="p-5 flex items-center gap-4 hover:bg-slate-50 transition-colors"
+                className="p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 hover:bg-slate-50 transition-colors"
               >
                 {/* Avatar */}
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white text-lg font-black shadow-md flex-shrink-0">
@@ -921,10 +933,10 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* QUICK ACTIONS */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white shadow-xl">
-        <h2 className="text-3xl font-black mb-2">Quick Actions</h2>
-        <p className="text-indigo-100 mb-6">Navigate to key admin sections</p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-5 sm:p-8 text-white shadow-xl">
+        <h2 className="text-2xl sm:text-3xl font-black mb-1 sm:mb-2">Quick Actions</h2>
+        <p className="text-indigo-100 text-sm sm:text-base mb-5 sm:mb-6">Navigate to key admin sections</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <QuickActionButton
             label="Applications"
             icon={FileText}
@@ -975,15 +987,15 @@ function StatCardWithGrowth({
   const GrowthIcon = isPositive ? TrendingUp : TrendingDown;
   
   const content = (
-    <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-all hover:scale-105 cursor-pointer group relative overflow-hidden">
+    <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer group relative overflow-hidden">
       {/* Subtle gradient background */}
       <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${gradient} opacity-5 rounded-full -mr-16 -mt-16`} />
       
-      <div className="relative flex items-start justify-between">
-        <div className="flex-1">
-          <p className="text-sm font-semibold text-slate-600 uppercase tracking-wide">{title}</p>
-          <div className="flex items-baseline gap-2 mt-3">
-            <p className="text-4xl font-black text-slate-900">{value}</p>
+      <div className="relative flex items-start justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <p className="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide truncate">{title}</p>
+          <div className="flex flex-wrap items-baseline gap-2 mt-2 sm:mt-3">
+            <p className="text-2xl sm:text-3xl xl:text-4xl font-black text-slate-900">{value}</p>
             {growth !== 0 && (
               <div className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold ${
                 isPositive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
@@ -994,11 +1006,11 @@ function StatCardWithGrowth({
             )}
           </div>
           {subtitle && (
-            <p className="mt-2 text-xs text-slate-500 font-medium">{subtitle}</p>
+            <p className="mt-1.5 sm:mt-2 text-xs text-slate-500 font-medium">{subtitle}</p>
           )}
         </div>
-        <div className={`bg-gradient-to-br ${gradient} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform`}>
-          <Icon className="w-7 h-7 text-white" />
+        <div className={`bg-gradient-to-br ${gradient} p-3 sm:p-4 rounded-xl shadow-lg group-hover:scale-105 transition-transform shrink-0`}>
+          <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-white" />
         </div>
       </div>
     </div>
@@ -1026,17 +1038,17 @@ function StatCard({
   link?: string;
 }) {
   const content = (
-    <div className="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm hover:shadow-lg transition-all hover:scale-105 cursor-pointer group">
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <p className="text-sm font-semibold text-slate-600 uppercase tracking-wide">{title}</p>
-          <p className="mt-3 text-4xl font-black text-slate-900">{value}</p>
+    <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 sm:p-6 shadow-sm hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer group">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <p className="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide truncate">{title}</p>
+          <p className="mt-2 sm:mt-3 text-2xl sm:text-3xl xl:text-4xl font-black text-slate-900">{value}</p>
           {subtitle && (
-            <p className="mt-2 text-xs text-slate-500 font-medium">{subtitle}</p>
+            <p className="mt-1.5 sm:mt-2 text-xs text-slate-500 font-medium">{subtitle}</p>
           )}
         </div>
-        <div className={`bg-gradient-to-br ${gradient} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform`}>
-          <Icon className="w-7 h-7 text-white" />
+        <div className={`bg-gradient-to-br ${gradient} p-3 sm:p-4 rounded-xl shadow-lg group-hover:scale-105 transition-transform shrink-0`}>
+          <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-white" />
         </div>
       </div>
     </div>
@@ -1068,14 +1080,14 @@ function MiniStatCard({
   };
 
   return (
-    <div className="bg-white rounded-xl border-2 border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex items-center gap-4">
-        <div className={`bg-gradient-to-br ${colors[color]} p-3 rounded-lg shadow-md`}>
-          <Icon className="w-6 h-6 text-white" />
+    <div className="bg-white rounded-xl border-2 border-slate-200 p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-shadow">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <div className={`bg-gradient-to-br ${colors[color]} p-2.5 sm:p-3 rounded-lg shadow-md shrink-0`}>
+          <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
         </div>
-        <div>
-          <p className="text-sm text-slate-600 font-medium">{title}</p>
-          <p className="text-2xl font-black text-slate-900 mt-1">{value}</p>
+        <div className="min-w-0">
+          <p className="text-xs sm:text-sm text-slate-600 font-medium truncate">{title}</p>
+          <p className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5 sm:mt-1">{value}</p>
         </div>
       </div>
     </div>

@@ -157,7 +157,7 @@ export default function AdminParentsPage() {
         </div>
 
         {/* Stats strip */}
-        <div className="grid grid-cols-2 divide-x divide-[#1C2B22]/10 rounded-md border border-[#1C2B22]/10 bg-white md:grid-cols-4">
+        <div className="grid grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#1C2B22]/10 rounded-md border border-[#1C2B22]/10 bg-white md:grid-cols-4">
           <StatCell label="Total" value={stats.total} />
           <StatCell label="Pending" value={stats.pending} accent="text-[#8a5f18]" />
           <StatCell label="Approved" value={stats.approved} accent="text-[#3f8a5f]" />

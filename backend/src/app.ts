@@ -62,8 +62,8 @@ async function buildApp() {
   const defaultAllowed = [
     "http://localhost:3011",
     "http://127.0.0.1:3011",
-    "http://localhost:3010",
-    "http://127.0.0.1:3010",
+    // "http://localhost:3010",
+    // "http://127.0.0.1:3010",
     "https://yattratutors.com",
     "https://www.yattratutors.com",
   ];

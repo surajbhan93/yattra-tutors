@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import TutorDashboardLayout from "@/components/tutor-dashboard/TutorDashboardLayout";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import api from "@/lib/apiClient";
+import leadService from "@/services/leadService";
 import {
   Users, TrendingUp, MapPin, BookOpen, DollarSign,
   Clock, Star, Filter, Search, ChevronRight, AlertCircle,
@@ -48,6 +48,7 @@ const TutorLeadsPage = () => {
   
   const [leads, setLeads] = useState<MatchedLead[]>([]);
   const [loading, setLoading] = useState(true);
+  const [openingLeadId, setOpeningLeadId] = useState<string | null>(null);
   const [filters, setFilters] = useState({
     subject: "",
     studentClass: "",
@@ -70,13 +71,13 @@ const TutorLeadsPage = () => {
     try {
       setLoading(true);
 
-      // Fetch leads from the working API endpoint (fully free — no credits/wallet check)
-      const leadsRes = await api.get("/leads/marketplace");
+      // Fetch leads from the working API endpoint (no credits required)
+      const leadsRes = await leadService.getMarketplaceLeads();
 
-      const leadsList = Array.isArray(leadsRes.data)
+      const leadsList = Array.isArray(leadsRes)
+        ? leadsRes
+        : Array.isArray(leadsRes?.data)
         ? leadsRes.data
-        : Array.isArray(leadsRes.data?.data)
-        ? leadsRes.data.data
         : [];
 
       setLeads(leadsList);
@@ -90,6 +91,23 @@ const TutorLeadsPage = () => {
 
   const handleFilterChange = async () => {
     await fetchData();
+  };
+
+  const handleLeadClick = async (leadId: string) => {
+    if (openingLeadId) return;
+    setOpeningLeadId(leadId);
+    try {
+      const res = await leadService.unlockLead(leadId);
+      if (!res?.alreadyUnlocked) {
+        toast.success("Your name, mobile, email & full profile sent to Admin!");
+      }
+    } catch (err: any) {
+      // Non-blocking: still allow viewing lead details even if lead reached max capacity
+      console.warn("Lead click share failed:", err?.response?.data?.message || err);
+    } finally {
+      setOpeningLeadId(null);
+      router.push(`/tutor/leads/${leadId}`);
+    }
   };
 
   const filteredLeads = leads.filter(({ lead }) => {
@@ -261,10 +279,21 @@ const TutorLeadsPage = () => {
             </div>
           ) : filteredLeads.length > 0 ? (
             filteredLeads.map(({ lead, matchScore, reasons }) => (
-              <Link key={lead._id} href={`/tutor/leads/${lead._id}`}>
-                <div className="bg-white rounded-xl p-6 shadow-sm border-2 border-gray-100 hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
+              <div
+                key={lead._id}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleLeadClick(lead._id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleLeadClick(lead._id);
+                  }
+                }}
+                className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border-2 border-gray-100 hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer"
+              >
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                    <div className="flex-1 min-w-0">
                       {/* Match Badge */}
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold mb-3">
                         <Star className="h-4 w-4" />
@@ -282,21 +311,21 @@ const TutorLeadsPage = () => {
                       </h3>
 
                       {/* Details Grid */}
-                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                          <MapPin className="h-4 w-4 text-gray-400" />
+                          <MapPin className="h-4 w-4 text-gray-400 shrink-0" />
                           <span>{lead.location?.area || 'Area not specified'}, {lead.location?.city || 'City not specified'}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                          {lead.teachingMode === 'online' ? <Video className="h-4 w-4 text-gray-400" /> : <Home className="h-4 w-4 text-gray-400" />}
+                          {lead.teachingMode === 'online' ? <Video className="h-4 w-4 text-gray-400 shrink-0" /> : <Home className="h-4 w-4 text-gray-400 shrink-0" />}
                           <span className="capitalize">{lead.teachingMode || 'Not specified'}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                          <DollarSign className="h-4 w-4 text-gray-400" />
+                          <DollarSign className="h-4 w-4 text-gray-400 shrink-0" />
                           <span>₹{lead.budget?.toLocaleString() || '0'}/{lead.budgetType === 'per_hour' ? 'hr' : 'month'}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                          <Clock className="h-4 w-4 text-gray-400" />
+                          <Clock className="h-4 w-4 text-gray-400 shrink-0" />
                           <span className="capitalize">{lead.urgency?.replace('_', ' ') || 'Flexible'}</span>
                         </div>
                       </div>
@@ -324,17 +353,26 @@ const TutorLeadsPage = () => {
                     </div>
 
                     {/* Right Side */}
-                    <div className="ml-6 text-right">
-                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 border border-emerald-200 mb-3">
+                    <div className="sm:ml-6 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 border border-emerald-200 sm:mb-2">
                         <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                        <span className="text-sm font-bold text-emerald-900">Free</span>
+                        <span className="text-sm font-bold text-emerald-900">Apply Free</span>
                       </div>
-                      <div className="text-xs text-gray-500 mb-3">
-                        {lead.totalUnlocks || 0}/{lead.maxUnlocks || 10} unlocked
+                      <div className="text-xs text-gray-500 sm:mb-2">
+                        {lead.totalUnlocks || 0}/{lead.maxUnlocks || 10} applied
                       </div>
                       <div className="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
-                        View Details
-                        <ChevronRight className="h-4 w-4" />
+                        {openingLeadId === lead._id ? (
+                          <>
+                            <Loader className="h-4 w-4 animate-spin" />
+                            Sending...
+                          </>
+                        ) : (
+                          <>
+                            View &amp; Apply
+                            <ChevronRight className="h-4 w-4" />
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -347,7 +385,6 @@ const TutorLeadsPage = () => {
                     </div>
                   )}
                 </div>
-              </Link>
             ))
           ) : (
             <div className="bg-white rounded-xl p-12 text-center shadow-sm border border-gray-100">

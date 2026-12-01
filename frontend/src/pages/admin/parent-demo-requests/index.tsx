@@ -170,12 +170,12 @@ const filteredRequests = useMemo(() => {
 
   return (
     <AdminDashboardLayout>
-      <div className={`${dmSans.className} space-y-5 p-6`}>
+      <div className={`${dmSans.className} space-y-5`}>
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#0E211C]/10 pb-5">
           <div>
-            <h1 className={`${lora.className} text-3xl font-semibold text-[#0E211C]`}>
+            <h1 className={`${lora.className} text-2xl sm:text-3xl font-semibold text-[#0E211C]`}>
               Demo Requests
             </h1>
             <p className="mt-1 text-sm text-[#58646C]">

@@ -2,6 +2,12 @@ import { FastifyRequest, FastifyReply } from "fastify";
 import leadService from "../services/lead.service";
 import { IStudentLead } from "../models/StudentLead";
 import fcmService from "../services/fcm.service";
+import User from "../models/User";
+import LeadUnlock from "../models/LeadUnlock";
+import notificationService from "../services/notification.service";
+
+const TUTOR_FULL_PROFILE_FIELDS =
+  "fullName email phone profileImage bio headline gender dateOfBirth subjects languages classesTaught qualification college certifications board10th board12th yearsOfExperience experienceDescription location price priceType teachingMode availability demoAvailable rating status phone_verified isProfileComplete isDocumentsSubmitted isDocumentsVerified createdAt";
 
 export const leadsController = {
   /**
@@ -34,30 +40,63 @@ export const leadsController = {
         return reply.status(400).send({ success: false, message: "Lead ID is required" });
       }
 
+      const existingBefore = await LeadUnlock.findOne({ leadId, tutorId }).select("_id").lean();
+      const alreadyUnlocked = Boolean(existingBefore);
+
       const unlock = await leadService.unlockLead(tutorId, leadId);
-      
-      // Get lead details and send notification to parent
+      const tutorProfile = await User.findById(tutorId)
+        .select(TUTOR_FULL_PROFILE_FIELDS)
+        .lean();
+
+      // Get lead details and send notifications to parent + admin on first click
       try {
         const lead = await leadService.getLeadById(leadId);
-        if (lead && lead.parentId) {
-          await fcmService.sendLeadUnlockedNotification(lead.parentId, {
-            leadId: (lead._id as any).toString(),
-            subject: lead.subject,
-            studentClass: lead.studentClass,
-            tutorName: tutorName,
-          });
-          console.log(`[FCM] Lead unlocked notification sent to parent ${lead.parentId}`);
+        if (lead && !alreadyUnlocked) {
+          if (lead.parentId) {
+            await fcmService.sendLeadUnlockedNotification(lead.parentId, {
+              leadId: (lead._id as any).toString(),
+              subject: lead.subject,
+              studentClass: lead.studentClass,
+              tutorName: tutorProfile?.fullName || tutorName,
+            });
+          }
+
+          const admins = await User.find({ role: "admin" }).select("_id").lean();
+          const tName = tutorProfile?.fullName || tutorName;
+          const tPhone = tutorProfile?.phone || "N/A";
+          const tEmail = tutorProfile?.email || "N/A";
+
+          await Promise.all(
+            admins.map((admin) =>
+              notificationService.createNotification(
+                String(admin._id),
+                "lead_unlocked",
+                `Tutor Lead Request: ${tName}`,
+                `${tName} (Mobile: ${tPhone}, Email: ${tEmail}) clicked lead ${lead.subject} - ${lead.studentClass}`,
+                "/admin/tutor-demo-requests",
+                {
+                  leadId: (lead._id as any).toString(),
+                  tutorId,
+                  tutor: tutorProfile,
+                }
+              )
+            )
+          );
         }
       } catch (notificationError) {
         // Don't fail the request if notification fails
-        console.error('[FCM] Failed to send lead unlocked notification:', notificationError);
+        console.error('[FCM/Admin] Failed to send lead unlocked notification:', notificationError);
       }
-      
+
       return reply.status(200).send({
         success: true,
         data: unlock,
-        redirectUrl: "/tutor/leads/my-leads", // ✅ Redirect to My Leads
-        message: "Lead unlocked successfully. Redirecting to My Leads...",
+        tutor: tutorProfile,
+        alreadyUnlocked,
+        redirectUrl: "/tutor/leads/my-leads",
+        message: alreadyUnlocked
+          ? "Your profile is already shared with Admin for this lead."
+          : "Your mobile number, email, name and full profile have been sent to Admin!",
       });
     } catch (error: any) {
       return reply.status(400).send({ success: false, message: error.message });
@@ -268,7 +307,17 @@ export const leadsController = {
         return reply.status(403).send({ success: false, message: "Forbidden - You don't have access to this lead" });
       }
 
-      return reply.status(200).send({ success: true, data: lead });
+      const leadObj = typeof (lead as any).toObject === "function" ? (lead as any).toObject() : lead;
+      let isUnlocked = false;
+      if (user.role === "tutor") {
+        const existingUnlock = await LeadUnlock.findOne({ leadId: id, tutorId: user.id }).select("_id").lean();
+        isUnlocked = Boolean(existingUnlock);
+      }
+
+      return reply.status(200).send({
+        success: true,
+        data: { ...leadObj, isUnlocked },
+      });
     } catch (error: any) {
       return reply.status(500).send({ success: false, message: error.message });
     }
@@ -550,10 +599,9 @@ export const leadsController = {
       }
 
       const { leadId } = req.params;
-      const LeadUnlock = require("../models/LeadUnlock").default;
-      
+
       const unlocks = await LeadUnlock.find({ leadId })
-        .populate("tutorId", "fullName email phone subjects location profilePicture")
+        .populate("tutorId", TUTOR_FULL_PROFILE_FIELDS)
         .sort({ unlockedAt: -1 })
         .lean();
 
@@ -573,10 +621,8 @@ export const leadsController = {
         return reply.status(403).send({ success: false, message: "Forbidden - Admin access required" });
       }
 
-      const LeadUnlock = require("../models/LeadUnlock").default;
-      
       const unlocks = await LeadUnlock.find()
-        .populate("tutorId", "fullName email phone subjects location profilePicture")
+        .populate("tutorId", TUTOR_FULL_PROFILE_FIELDS)
         .populate("leadId", "subject studentClass location budget budgetType teachingMode status parentName parentPhone parentEmail")
         .sort({ unlockedAt: -1 })
         .lean();

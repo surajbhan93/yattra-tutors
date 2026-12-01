@@ -241,27 +241,34 @@ export class LeadService {
       throw new Error("Lead has expired");
     }
 
-    if (lead.totalUnlocks >= lead.maxUnlocks) {
-      throw new Error("Maximum unlocks reached for this lead");
-    }
-
-    // Check if already unlocked
+    // Check if already unlocked (idempotent — return existing unlock)
     const existingUnlock = await LeadUnlock.findOne({
       leadId: new Types.ObjectId(leadId),
       tutorId: new Types.ObjectId(tutorId),
     });
 
     if (existingUnlock) {
-      throw new Error("You have already unlocked this lead");
+      if (!existingUnlock.contactAccessRequested) {
+        existingUnlock.contactAccessRequested = true;
+        existingUnlock.contactAccessRequestedAt = new Date();
+        await existingUnlock.save();
+      }
+      return existingUnlock;
     }
 
-    // Create unlock record (free — no credits deducted)
+    if (lead.totalUnlocks >= lead.maxUnlocks) {
+      throw new Error("Maximum unlocks reached for this lead");
+    }
+
+    // Create unlock record (free — no credits deducted, auto-shared with admin)
     const unlock = await LeadUnlock.create({
       leadId: new Types.ObjectId(leadId),
       tutorId: new Types.ObjectId(tutorId),
       creditsUsed: 0,
       status: "new",
       unlockedAt: new Date(),
+      contactAccessRequested: true,
+      contactAccessRequestedAt: new Date(),
     });
 
     // Update lead unlock count

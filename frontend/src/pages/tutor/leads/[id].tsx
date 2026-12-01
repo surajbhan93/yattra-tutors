@@ -38,8 +38,8 @@ const LeadDetailPage = () => {
       const response = await leadService.getLeadById(id as string);
       setLead(response.data);
       
-      // Check if already unlocked (parent info will be present)
-      setIsUnlocked(!!response.data.parent);
+      // Check if already shared/unlocked
+      setIsUnlocked(Boolean(response.data?.isUnlocked || response.data?.parent));
     } catch (error: any) {
       console.error("Failed to fetch lead:", error);
       toast.error(error.response?.data?.message || "Failed to load lead details");
@@ -51,28 +51,22 @@ const LeadDetailPage = () => {
   const handleUnlock = async () => {
     if (!lead) return;
 
-    // Confirmation dialog — unlocking is completely free, no credits/payment involved
-    const confirmed = window.confirm(
-      "Request parent contact access for this lead? It will be sent to Admin for approval."
-    );
-
-    if (!confirmed) return;
-
     try {
       setUnlocking(true);
       const response = await leadService.unlockLead(lead._id);
+      setIsUnlocked(true);
+      toast.success(
+        response.message || "Your mobile, email, name & full profile have been sent to Admin!"
+      );
       
-      toast.success(response.message || "Lead unlocked successfully!");
-      
-      // ✅ Redirect to My Leads page as per requirement
       if (response.redirectUrl) {
         router.push(response.redirectUrl);
       } else {
         router.push("/tutor/leads/my-leads");
       }
     } catch (error: any) {
-      console.error("Failed to unlock lead:", error);
-      toast.error(error.response?.data?.message || "Failed to unlock lead");
+      console.error("Failed to share profile for lead:", error);
+      toast.error(error.response?.data?.message || "Failed to send request");
       setUnlocking(false);
     }
   };
@@ -310,30 +304,48 @@ const LeadDetailPage = () => {
                 </div>
               ) : (
                 <div className="text-center py-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
-                    <span className="text-3xl">🔒</span>
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 mb-4">
+                    <CheckCircle2 className="h-8 w-8 text-emerald-600" />
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Contact Details Hidden</h3>
-                  <p className="text-gray-600 mb-6">
-                    Unlock this lead to view parent contact information
-                  </p>
-                  <button
-                    onClick={handleUnlock}
-                    disabled={unlocking}
-                    className="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-lg hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 mx-auto"
-                  >
-                    {unlocking ? (
-                      <>
-                        <Loader className="h-5 w-5 animate-spin" />
-                        Unlocking...
-                      </>
-                    ) : (
-                      <>
-                        <Zap className="h-5 w-5" />
-                        Request Contact Access (Free)
-                      </>
-                    )}
-                  </button>
+                  {isUnlocked ? (
+                    <>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        Profile Shared with Admin
+                      </h3>
+                      <p className="text-gray-600 mb-6">
+                        Your name, mobile number, email &amp; full profile have been sent to Admin for this lead. Admin will contact you or share parent details shortly.
+                      </p>
+                      <Link href="/tutor/leads/my-leads">
+                        <button className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all">
+                          Go to My Leads
+                        </button>
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">Apply for this Lead</h3>
+                      <p className="text-gray-600 mb-6">
+                        Click below to send your mobile number, email, name &amp; full profile to Admin
+                      </p>
+                      <button
+                        onClick={handleUnlock}
+                        disabled={unlocking}
+                        className="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-lg hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 mx-auto"
+                      >
+                        {unlocking ? (
+                          <>
+                            <Loader className="h-5 w-5 animate-spin" />
+                            Sending...
+                          </>
+                        ) : (
+                          <>
+                            <Zap className="h-5 w-5" />
+                            Send My Profile to Admin
+                          </>
+                        )}
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -389,13 +401,13 @@ const LeadDetailPage = () => {
               </ul>
             </div>
 
-            {/* Free Access Notice */}
+            {/* Direct Admin Matching Notice */}
             <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border border-emerald-200">
               <div className="text-center">
                 <CheckCircle2 className="h-8 w-8 text-emerald-600 mx-auto mb-3" />
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">No credits needed</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Direct Admin Review</h3>
                 <p className="text-sm text-gray-600">
-                  All student leads are free to unlock. Browse as many as you like.
+                  Clicking any lead automatically shares your name, mobile, email &amp; full profile with Admin.
                 </p>
               </div>
             </div>
